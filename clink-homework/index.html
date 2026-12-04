@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>clink. — Night Shift charms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: raw night street-style, a little cheeky
+   IDEA: a bag left alone on a wet parking lot — your scroll walks her in and makes her pick it up, frame by frame
+   PICTURE: the hero film (bag → boots → picked up → walks off), then the same bag up close with every charm tagged
+   COLOUR and TYPE: teal night #0c1a1b, milk #F2EFEA, pink accent from the carabiner #e7a6c4; Geist (text, headings) + Instrument Serif italic (accents only) + Geist Mono (labels, numbers)
+   LAYOUT: Figma "Hero / Bag · Night lot" (362:571): nav row, labels on the horizon line, wordmark bottom-left, paragraph bottom-right */
+:root{--night:#0c1a1b;--milk:#F2EFEA;--mute:rgba(242,239,234,.62);--pink:#e7a6c4;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--night);color:var(--milk);font:14px/1.4 Geist,system-ui,sans-serif;overflow-x:clip}
+.it{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:0}
+.mono,.lbl,.nav,.ttl small,.grp h3,.box .top,.box ol li small,.box .say small,.case .lid::after,.slot .ph,.c-intro .lbl2{font-family:"Geist Mono",monospace!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.02em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--milk);outline-offset:3px}
+
+/* ---------- hero ---------- */
+.track{position:relative;height:310vh}
+.hero{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#091416}
+.hero video,.hero .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.shade{position:absolute;left:0;right:0;pointer-events:none;z-index:1}
+.shade.t{top:0;height:140px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0))}
+.shade.b{bottom:0;height:26%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.5))}
+.nav{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;padding:28px 32px;font-weight:500}
+.nav ul{display:flex;gap:48px;margin:0;padding:0;list-style:none}
+.lbl{position:absolute;top:43.2%;z-index:2;font-size:13px;font-weight:500;transition:opacity .8s}
+.lbl.l{left:32px}.lbl.r{right:32px}
+.word{position:absolute;left:28px;bottom:10px;z-index:2;margin:0;font:500 clamp(84px,11vw,190px)/1 Geist,sans-serif;font-weight:500;letter-spacing:-.06em}
+.desc{position:absolute;right:21px;bottom:22px;width:326px;z-index:2;margin:0;font:400 12px/1.33 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.02em;transition:opacity .8s}
+@keyframes drop{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{opacity:0}}
+.bar{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--milk);z-index:3;opacity:.7}
+.lbl,.desc,.word{will-change:opacity}
+
+/* ---------- 02 · the charms (3D shelf) ----------
+   one charm pinned at the centre of the screen, turning; its specs scroll past it in staircases */
+.charms{position:relative;background:#fff;color:#1F2219;padding:24vh 0 22vh}
+/* the current charm name sits huge and pale behind the charm, pinned to the bottom of the screen */
+.bg-track{position:absolute;inset:0;pointer-events:none;z-index:0}
+.bg-stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.bgname{position:absolute;left:0;right:0;text-align:center;bottom:34px;margin:0;font:500 200px/.8 Geist,sans-serif;letter-spacing:-.045em;color:#e8e8e6;white-space:nowrap;will-change:transform,opacity}
+.orb-track{position:absolute;inset:0;pointer-events:none;z-index:0;mix-blend-mode:multiply}
+.orb{position:sticky;top:calc(50vh - var(--orb)/2);width:var(--orb);height:var(--orb);margin:0 auto;--orb:min(600px,68vh,80vw)}
+.orb .ob{position:absolute;inset:0;will-change:transform,opacity;mix-blend-mode:multiply}
+.orb video{width:100%;height:100%;object-fit:contain;display:block}
+.c-intro{position:relative;z-index:1;text-align:center;padding:26vh 24px 30vh}
+.c-intro .lbl2{font-size:13px;font-weight:500;margin:0 0 40px}
+.c-intro h2{margin:0 auto;max-width:11em;font:500 clamp(48px,6.2vw,92px)/1 Geist,sans-serif;letter-spacing:-.045em}
+.c-intro p{margin:36px 0 0;font-size:13px;font-weight:500;color:#5c5f57}
+.chap{position:relative;z-index:1;padding-bottom:16vh}
+.ttl{display:grid;grid-template-columns:1fr min(600px,68vh,64vw) 1fr;align-items:end;margin-bottom:22vh}
+.ttl .a{text-align:right}.ttl .b{text-align:left}
+.ttl small{display:block;font:500 13px Geist,sans-serif;margin-bottom:6px}
+.ttl strong{font:500 clamp(30px,3vw,44px)/1 Geist,sans-serif;letter-spacing:-.04em}
+.ttl .b button{border:0;background:none;padding:0;font:400 12px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.02em;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:inherit;display:block;margin-bottom:6px}
+.grp{margin:0 0 18vh;width:320px}
+.grp h3{margin:0 0 14px;font:400 12px "Geist Mono",monospace}
+.grp ul{margin:0;padding:0;list-style:none;font:400 12px/16px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.02em;color:#000}
+.grp{--gap:14px}
+.grp.L{margin-left:calc(50% - var(--gap) - 320px);text-align:right}
+.grp.R{margin-left:calc(50% + var(--gap))}
+.c-out{position:relative;z-index:1;text-align:center;font-size:13px;font-weight:500}
+.c-out a{display:inline-block;padding:16px 30px;border:1px solid #1F2219;border-radius:999px;font:400 12px/16px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.02em;color:#1F2219;transition:background .2s,color .2s}
+.c-out a:hover{background:#1F2219;color:#fff}
+.c-out small{display:block;margin-top:14px;font-size:12px;color:#5c5f57}
+.rv{will-change:opacity,transform}
+.grp .rv{transition:transform .25s cubic-bezier(.2,.7,.3,1)}
+.added{font-size:12px;color:#5c5f57;min-height:1.2em;display:block;margin-top:6px}
+
+/* ---------- 03 · night shift ---------- */
+/* ---------- 03 · the box (set) ----------
+   seen from above: the lid slides off, the seven charms sit in a cream tray; scroll walks through them one by one */
+.box{position:relative;height:420vh;background:#fff;color:#1F2219}
+.box .stage{position:sticky;top:0;height:100vh;display:grid;grid-template-rows:auto 1fr auto;padding:28px 32px;box-sizing:border-box;overflow:hidden}
+.box .top{display:flex;justify-content:space-between;font:500 13px Geist,sans-serif}
+.box .mid{display:grid;grid-template-columns:1fr min(640px,52vw,88vh) 1fr;gap:40px;align-items:center;min-height:0}
+.box ol{list-style:none;margin:0;padding:0;font:500 clamp(18px,1.5vw,23px)/1.45 Geist,sans-serif;letter-spacing:-.03em;justify-self:end;text-align:right}
+.box ol li{color:#c4c6c0;transition:color .35s}
+.box ol li.seen{color:#8a8d84}.box ol li.on{color:#1F2219}
+.box ol li small{font:500 11px Geist,sans-serif;margin-right:10px;vertical-align:2px}
+.case{position:relative;aspect-ratio:4/3;width:100%}
+.case .shell{position:absolute;inset:0;background:#151515;border-radius:10px;padding:3.2%;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.case .tray{height:100%;background:#ECE8E1;border-radius:5px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:3%;padding:3.5%}
+.slot{position:relative;border-radius:8px;background:#E3DED6;box-shadow:inset 0 3px 8px rgba(0,0,0,.16),inset 0 -1px 0 rgba(255,255,255,.7);display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,.7,.3,1),opacity .45s;overflow:hidden}
+.slot img{width:118%;height:118%;object-fit:contain;mix-blend-mode:multiply}
+.slot .ph{position:absolute;inset:12%;border:1.5px dashed #b9b4ab;border-radius:50%;display:grid;place-items:center;text-align:center;font:500 clamp(8px,.75vw,11px)/1.3 Geist,sans-serif;color:#8f8a81;padding:6px;overflow:hidden}
+.slot.card{background:#151515;box-shadow:none;color:#ECE8E1;font:500 clamp(15px,1.6vw,24px) Geist,sans-serif;letter-spacing:-.05em}
+.case.walk .slot:not(.card){opacity:.32}.case.walk .slot.on{opacity:1;transform:scale(1.07);z-index:1}
+.case .lid{position:absolute;inset:-1.5%;background:#1b1b1b;border-radius:12px;display:grid;place-items:center;color:#ECE8E1;font:500 clamp(38px,4.6vw,66px) Geist,sans-serif;letter-spacing:-.06em;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);will-change:transform}
+.case .lid::after{content:"The Night Shift set";position:absolute;bottom:9%;font:500 11px Geist,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a8d84}
+.box .say{justify-self:start;max-width:260px;font:italic 400 clamp(24px,2.2vw,32px)/1.1 "Instrument Serif",serif;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s}
+.box .say.on{opacity:1;transform:none}
+.box .say small{display:block;font:500 11px Geist,sans-serif;color:#8a8d84;margin-bottom:10px;letter-spacing:.04em}
+.box .say span{display:block;font:400 12px "Geist Mono",monospace;font-style:normal;text-transform:uppercase;color:#5c5f57;margin-top:14px}
+.box .bottom{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.box .bottom.on{opacity:1;transform:none}
+.box h2{margin:0;font:500 clamp(44px,5.2vw,80px)/.95 Geist,sans-serif;letter-spacing:-.05em}.box h2 .it{font-size:1.1em}
+.box .buy{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.box .price{font:400 30px "Geist Mono",monospace;letter-spacing:-.04em}
+.box .buy button{border:0;border-radius:999px;background:#1F2219;color:#fff;padding:16px 30px;font:500 13px Geist,sans-serif;cursor:pointer}
+.box .tally{flex-basis:100%;font-size:12px;color:#5c5f57;min-height:1.2em;text-align:right}
+.marq{overflow:hidden;border-top:1px solid rgba(242,239,234,.2);padding:16px 0;font:italic 400 clamp(28px,4vw,48px)/1 "Instrument Serif",serif;white-space:nowrap;color:var(--mute)}
+.marq div{display:inline-block;animation:run 32s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+.note{padding:10px 32px 28px;font-size:12px;color:var(--mute);margin:0}
+
+@media (max-width:820px){
+  .nav ul.l li:not(:first-child),.nav ul.r li:not(:last-child){display:none}
+  .lbl{top:auto;bottom:calc(10px + clamp(84px,11vw,190px) + 120px)}
+  .desc,  .nav{padding:22px 20px}.lbl.l{left:20px}.lbl.r{right:20px}.word{left:16px}
+  .box .mid{grid-template-columns:1fr;grid-template-rows:auto auto;gap:20px;align-content:center}.box ol{display:none}.box .say{justify-self:center;text-align:center}
+  .grp{width:auto}.grp.L,.grp.L.far{width:auto;text-align:left;margin-left:20px}.grp.R,.grp.R.far{margin-left:calc(100% - 200px)}
+  .grp li{transform:none!important}.ttl{grid-template-columns:1fr 46vw 1fr}
+}
+@media (prefers-reduced-motion:reduce){.pin::before,.marq div{animation:none}}
+</style>
+</head>
+<body>
+
+<section class="track" id="track"><div class="hero" id="hero" aria-label="Night Shift film">
+  <img class="still" src="start.jpg" alt="">
+  <video id="vid" muted playsinline preload="auto" poster="start.jpg" aria-label="Film: a black leather bag covered in charms stands alone on a wet night parking lot; a young woman walks in, picks it up in the crook of her elbow and walks away"></video>
+  <div class="shade t"></div><div class="shade b"></div>
+  <nav class="nav">
+    <ul class="l"><li><a href="#charms">Charms</a></li><li><a href="#charms">Chains</a></li><li><a href="#charms">Clips</a></li><li><a href="#charms">Sets</a></li></ul>
+    <ul class="r"><li><a href="#charms">Build your own</a></li><li><a href="#charms">Search</a></li><li><a href="#charms" id="bagCount">Bag (0)</a></li></ul>
+  </nav>
+  <span class="lbl l">(01)  Night Shift — FW 26</span>
+  <span class="lbl r">7 charms on one bag</span>
+  <h1 class="word">clink<span class="it">.</span></h1>
+  <p class="desc">You don't need a new bag. You need a louder one. Clip&#8209;on charms in silver, glass and soft leather — made to swing, clink and tangle.</p>
+  <div class="bar" id="bar"></div>
+</div></section>
+
+<section class="charms" id="charms" aria-label="The charms">
+  <div class="bg-track" aria-hidden="true"><div class="bg-stage"></div></div>
+  <div class="orb-track" aria-hidden="true"><div class="orb"></div></div>
+  <div id="chapters"></div>
+  <p class="c-out"><a href="#charms" id="seeAll">See all charms</a><small aria-live="polite"></small></p>
+</section>
+
+
+<script>
+{
+const track=document.getElementById('track'),vid=document.getElementById('vid'),bar=document.getElementById('bar'),
+  fade=[...document.querySelectorAll('.hero .lbl,.hero .desc,.hero .word')],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ready=false,target=0,pos=0;
+
+// load the film as a blob: seeking is reliable and works where the host does not serve byte ranges
+(async()=>{try{
+  const res=await fetch('scrub.mp4');if(!res.ok)throw 0;const total=+res.headers.get('Content-Length')||0,rd=res.body.getReader(),parts=[];let got=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(total)bar.style.width=(got/total*100)+'%'}
+  vid.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
+}catch(e){vid.src='scrub.mp4'}
+  vid.addEventListener('loadeddata',()=>{ready=true;bar.style.opacity=0;vid.pause();loop()},{once:true});
+})();
+
+// scroll → film: the film runs over almost the whole track (same speed as before), the last frame barely holds
+function progress(){const r=track.getBoundingClientRect(),run=r.height-innerHeight;return Math.min(1,Math.max(0,-r.top/run))}
+function onScroll(){const p=progress();target=Math.min(1,p/.97);
+  const f=Math.min(1,p/.12);for(const el of fade)el.style.opacity=1-f;
+  if(ready&&!looping)loop()}
+let looping=false;
+function loop(){looping=true;
+  // ease toward the scroll position so fast wheels still look like motion, not jumps
+  pos+=(target-pos)*(reduce?1:.18);if(Math.abs(target-pos)<.0005)pos=target;
+  const t=pos*(vid.duration-.05);
+  if(!vid.seeking&&Math.abs(vid.currentTime-t)>.012)vid.currentTime=t;
+  if(pos!==target||vid.seeking)requestAnimationFrame(loop);else looping=false}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// ---------- charms: data → chapters; the pinned video swaps when a chapter title crosses the centre ----------
+// add the next charm here once its turntable video exists
+const charms=[
+  {n:'Molten heart',p:28,v:'heart.mp4',poster:'heart.jpg',g:[
+    ['Material',['Sterling silver','Hand-cast, never the same twice'],'L'],
+    ['Size',['4 cm · 18 g'],'R'],
+    ['Sounds like',['A low clink against the chain'],'L far']]},
+  {n:'Pink noise',p:34,v:'pom.mp4',poster:'pom.jpg',g:[
+    ['Material',['Fuchsia plush, hand-stitched','Silver carabiner'],'R'],
+    ['Size',['11 cm · 35 g'],'L'],
+    ['Sounds like',['Nothing. That’s the point.'],'R far']]},
+  {n:'Puffer star',p:38,v:'star.mp4',poster:'star.jpg',g:[
+    ['Material',['Metallic lambskin, puffed','Hand-stitched edge'],'L'],
+    ['Size',['10 cm · 30 g'],'R'],
+    ['Sounds like',['A soft thud against leather'],'L far']]}];
+const host=document.getElementById('chapters'),orb=document.getElementById('orb'),bagCount=document.getElementById('bagCount');
+let inBag=0;function count(n){inBag+=n;bagCount.textContent='Bag ('+inBag+')'}
+const pad=i=>String(i+1).padStart(2,'0');
+charms.forEach((c,i)=>{
+  const ch=document.createElement('article');ch.className='chap';ch.dataset.i=i;
+  ch.innerHTML=`<div class="ttl"><div class="a"><small>${pad(i)} / ${pad(charms.length-1)}</small><strong>${c.n}</strong></div><span></span>
+    <div class="b"><button type="button">Add to bag</button><strong class="mono" style="font-weight:400;letter-spacing:-.04em">€ ${c.p}</strong><span class="added" aria-live="polite"></span></div></div>`+
+    c.g.map(([h,l,side])=>`<section class="grp ${side}"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('');
+  ch.querySelector('button').addEventListener('click',()=>{count(1);ch.querySelector('.added').textContent='Added — prototype, nothing is charged.'});
+  host.appendChild(ch)});
+// ---------- one continuous scroll story ----------
+// s = how far we are through the charms (0…3). Everything below is a pure function of s, so nothing jumps
+// and scrolling back plays it all in reverse. Around each chapter border the charm in view lifts up and away
+// The charm never leaves the centre and never overlaps another: at each chapter border it simply cuts to the next video.
+const blobs={};
+async function load(src){if(blobs[src])return blobs[src];
+  blobs[src]=(async()=>{try{const r=await fetch(src);if(!r.ok)throw 0;return URL.createObjectURL(await r.blob())}catch(e){return src}})();return blobs[src]}
+const chaps=[...host.children],orbBox=document.querySelector('.orb'),bgStage=document.querySelector('.bg-stage');
+const L=charms.map((c,k)=>{const ob=document.createElement('div');ob.className='ob';
+  const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.poster=c.poster;v.setAttribute('aria-hidden','true');
+  ob.appendChild(v);orbBox.appendChild(ob);
+  const n=document.createElement('p');n.className='bgname';n.textContent=c.n;bgStage.appendChild(n);
+  return{ob,v,n}});
+const startVideos=()=>charms.forEach((c,k)=>load(c.v).then(u=>{const v=L[k].v;v.src=u;v.load();v.addEventListener('loadeddata',()=>{v.pause();sP=-1;run()},{once:true})}));
+vid.readyState>=2?startVideos():vid.addEventListener('loadeddata',startVideos,{once:true});
+// one font size for every name: the one that makes the longest name fill the width
+function fitNames(){let w=0;for(const x of L){x.n.style.fontSize='200px';const r=document.createRange();r.selectNodeContents(x.n);w=Math.max(w,r.getBoundingClientRect().width)}
+  const fs=(200*(bgStage.clientWidth-100)/w).toFixed(1)+'px';for(const x of L)x.n.style.fontSize=fs}
+document.fonts.ready.then(fitNames);addEventListener('resize',fitNames);fitNames();
+// the charm and its name stop being pinned just above "See all charms", so at the end they ride up and the button sits below the charm
+const cOut=document.querySelector('.c-out'),charmsSec=document.getElementById('charms');
+function releaseAboveButton(){const b=charmsSec.getBoundingClientRect().bottom-cOut.getBoundingClientRect().top+24;
+  for(const t of document.querySelectorAll('.orb-track,.bg-track'))t.style.bottom=b+'px'}
+releaseAboveButton();addEventListener('resize',releaseAboveButton);document.fonts.ready.then(releaseAboveButton);
+function storyPos(){const h=innerHeight*.5;let k=0;chaps.forEach((c,i)=>{if(c.getBoundingClientRect().top<h)k=i});
+  const r=chaps[k].getBoundingClientRect();return k+Math.min(1,Math.max(0,(h-r.top)/r.height))}
+const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+let sT=0,sP=-1,sLoop=false;
+// hard cut: exactly one charm (and its name) is on screen; it switches the moment the next title nears the centre
+const CUT=.05;
+function draw(s){const a=Math.min(L.length-1,Math.max(0,Math.floor(s+CUT)));
+  L.forEach((x,k)=>{const on=k===a,loc=s-k;
+    x.ob.style.opacity=on?1:0;x.ob.style.visibility=on?'visible':'hidden';x.ob.style.transform='none';
+    x.n.style.opacity=on?1:0;x.n.style.visibility=on?'visible':'hidden';x.n.style.transform='none';
+    const v=x.v;if(v.duration&&!v.seeking){const t=Math.min(1,Math.max(0,loc))*(v.duration-.05);if(Math.abs(v.currentTime-t)>.01)v.currentTime=t}})}
+function run(){if(sLoop)return;sLoop=true;requestAnimationFrame(function f(){
+  if(sP<0)sP=sT;else sP+=(sT-sP)*(reduce?1:.14);if(Math.abs(sT-sP)<.0005)sP=sT;draw(sP);
+  if(sP!==sT||L.some(x=>x.v.seeking))requestAnimationFrame(f);else sLoop=false})}
+
+// text: each line fades and rises in near the bottom of the screen, fades out near the top
+const rv=[...document.querySelectorAll('.ttl .a,.ttl .b,.grp h3,.grp li,.c-out')];rv.forEach(e=>e.classList.add('rv'));
+const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+// lines start hugging the centre axis; as a line passes the charm it is pushed sideways around its round outline
+for(const e of rv){const g=e.closest('.grp');e.dataset.side=g?(g.classList.contains('L')?-1:1):0;e._g=g}
+function texts(){const h=innerHeight,o=orbBox.getBoundingClientRect(),cy=o.top+o.height/2,R=o.width*.46,Rv=o.height*.56,wide=innerWidth>820;
+  const gx=new Map();if(wide)for(const g of new Set(rv.map(e=>e._g).filter(Boolean))){const r=g.getBoundingClientRect(),d=(r.top+r.height/2-cy)/Rv;gx.set(g,d*d<1?Math.sqrt(1-d*d):0)}
+  for(const e of rv){const r=(e._g||e).getBoundingClientRect(),mid=r.top+r.height/2,y=mid/h;
+  if(y<-.2||y>1.2){e.style.opacity=0;continue}
+  const a=sm(.92,.72,y)*sm(.08,.26,y);e.style.opacity=a.toFixed(3);
+  let x=0;const side=+e.dataset.side;
+  if(side&&wide)x=side*R*gx.get(e._g)
+  e.style.transform=`translate(${x.toFixed(1)}px,${((1-a)*(y>.5?18:-18)).toFixed(1)}px)`}}
+function onCharms(){sT=storyPos();run();if(!reduce)texts();else rv.forEach(e=>e.style.opacity=1)}
+addEventListener('scroll',onCharms,{passive:true});addEventListener('resize',onCharms);onCharms();
+document.getElementById('seeAll').addEventListener('click',e=>{e.preventDefault();e.currentTarget.nextElementSibling.textContent='Catalogue — prototype, not built yet.'});
+
+}
+</script>
+</body>
+</html>
